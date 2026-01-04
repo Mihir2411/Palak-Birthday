@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Palak</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #fdeff9, #ec38bc, #7303c0);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+}
+
+.container {
+  background: white;
+  padding: 35px;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  text-align: center;
+  max-width: 650px;
+  animation: fadeIn 2s ease;
+}
+
+h1 {
+  margin-bottom: 15px;
+}
+
+#timer {
+  font-size: 1.4rem;
+  margin-top: 20px;
+}
+
+button {
+  display: none;
+  margin-top: 30px;
+  padding: 14px 30px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff6f91;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.reveal {
+  display: none;
+  margin-top: 25px;
+  animation: fadeIn 2s ease;
+}
+
+.reveal img {
+  width: 260px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  margin-bottom: 20px;
+}
+
+.message {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Something special is waiting 🎀</h1>
+  <div id="timer"></div>
+
+  <button id="openBtn" onclick="openGift()">Click Here 🎁</button>
+
+  <div class="reveal" id="reveal">
+    <img src="palak.jpg" alt="Palak">
+    <h1>Happy 20th Birthday, Palak 🎂</h1>
+    <div class="message">
+      <p>
+        Today marks a beautiful milestone —  
+        20 years of growth, strength, and quiet grace.
+      </p>
+      <p>
+        May this year bring you calm confidence, meaningful moments,
+        and happiness that feels genuine and light.
+      </p>
+      <p>
+        Keep being exactly who you are —  
+        thoughtful, kind, and true to yourself.
+      </p>
+      <p>
+        Wishing you a day filled with smiles  
+        and a year filled with reasons to smile 🌸
+      </p>
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<script>
+const target = new Date("September 23, 2026 17:20:00 GMT+0530").getTime();
+const timer = document.getElementById("timer");
+const btn = document.getElementById("openBtn");
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    timer.innerHTML = "✨ The moment has arrived ✨";
+    btn.style.display = "inline-block";
+  } else {
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    timer.innerHTML = `${d} Days ${h} Hours ${m} Minutes ${s} Seconds`;
+  }
+}, 1000);
+
+function openGift() {
+  document.getElementById("reveal").style.display = "block";
+  btn.style.display = "none";
+  document.getElementById("bgMusic").play();
+}
+</script>
+
+</body>
+</html>
